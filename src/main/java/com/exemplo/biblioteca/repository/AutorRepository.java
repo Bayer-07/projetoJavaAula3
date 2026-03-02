@@ -41,6 +41,20 @@ public class AutorRepository {
                 .findFirst();
     }
 
+    public List<Autor> findByNome(String nome) {
+        String termo = nome.toLowerCase();
+        return autores.stream()
+                .filter(autor -> autor.getNome() != null && autor.getNome().toLowerCase().contains(termo))
+                .toList();
+    }
+
+    public List<Autor> findByNacionalidade(String nacionalidade) {
+        String termo = nacionalidade.toLowerCase();
+        return autores.stream()
+                .filter(autor -> autor.getNacionalidade() != null && autor.getNacionalidade().toLowerCase().contains(termo))
+                .toList();
+    }
+
     public void deleteById(Long id) {
         autores.removeIf(autor -> autor.getId().equals(id));
     }

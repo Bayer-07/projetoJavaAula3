@@ -5,6 +5,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -47,6 +48,25 @@ public class BibliotecaRepository {
         return livros.stream()
                 .filter(livro -> livro.getTitulo() != null && livro.getTitulo().toLowerCase().contains(termo))
                 .toList();
+    }
+
+    public List<Livro> findByAutor(String autor) {
+        String termo = autor.toLowerCase();
+        return livros.stream()
+                .filter(livro -> livro.getAutor() != null && livro.getAutor().toLowerCase().contains(termo))
+                .toList();
+    }
+
+    public List<Livro> findByDisponibilidade(boolean disponivel) {
+        return livros.stream()
+                .filter(livro -> Boolean.TRUE.equals(livro.getDisponivel()) == disponivel)
+                .toList();
+    }
+
+    public List<Livro> findByLeitorId(Long leitorId) {
+    return livros.stream()
+        .filter(livro -> Objects.equals(leitorId, livro.getLeitorId()))
+        .toList();
     }
 
     public void deleteById(Long id) {

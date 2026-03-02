@@ -8,6 +8,7 @@ public class Livro {
     private Integer anoPublicacao;
     private String isbn;
     private Boolean disponivel;
+    private Long leitorId;
 
     public Livro() {
     }
@@ -19,6 +20,17 @@ public class Livro {
         this.anoPublicacao = anoPublicacao;
         this.isbn = isbn;
         this.disponivel = disponivel;
+        this.leitorId = null;
+    }
+
+    public Livro(Long id, String titulo, String autor, Integer anoPublicacao, String isbn, Boolean disponivel, Long leitorId) {
+        this.id = id;
+        this.titulo = titulo;
+        this.autor = autor;
+        this.anoPublicacao = anoPublicacao;
+        this.isbn = isbn;
+        this.disponivel = disponivel;
+        this.leitorId = leitorId;
     }
 
     public Long getId() {
@@ -67,5 +79,13 @@ public class Livro {
 
     public void setDisponivel(Boolean disponivel) {
         this.disponivel = disponivel;
+    }
+
+    public Long getLeitorId() {
+        return leitorId;
+    }
+
+    public void setLeitorId(Long leitorId) {
+        this.leitorId = leitorId;
     }
 }
